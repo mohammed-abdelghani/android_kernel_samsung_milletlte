@@ -10,15 +10,22 @@
  * GNU General Public License for more details.
  */
 
+/include/ "dsi_panel_sdc_wxga_video_lte.dtsi"
 /include/ "msm8226-camera-sensor-mtp-millet_eur-r02.dtsi"
 /include/ "msm8226-mc96irda.dtsi"
-/include/ "dsi_panel_sdc_wxga_video.dtsi"
+/include/ "dsi_panel_sdc_wxga_video_lte.dtsi"
 
 &soc {
 	serial@f991f000 {
 		status = "ok";
 	};
-/*# CONFIG_SND_SOC_MAX98504*/
+	samsung,vibrator{
+		compatible = "vibrator";
+		samsung,motor-en = <&pm8226_gpios 5 0>;
+		samsung,is_pmic_vib_en = <1>;
+		status = "ok";
+    };
+	 /*# CONFIG_SND_SOC_MAX98504*/
 		qcom,msm-dai-mi2s {
 			compatible = "qcom,msm-dai-mi2s";
 			qcom,msm-dai-q6-mi2s-tert {
@@ -28,8 +35,8 @@
 			qcom,msm-mi2s-tx-lines = <1>;
 		};
 	};
-	
-    	i2c@f9928000 {	 /*BLSP-1 QUP-6*/
+
+	i2c@f9928000 {	 /*BLSP-1 QUP-6*/
 		compatible = "qcom,i2c-qup";
 		qcom,scl-gpio = <&msmgpio 23 0>;
 		qcom,sda-gpio = <&msmgpio 22 0>;
@@ -40,8 +47,7 @@
 			max98504,i2c-pull-up;
 		};
 	};// CONFIG_SND_SOC_MAX98504
-	
-	 /*
+    /*
 	i2c@f9925000 {
 		sec-nfc@27 {
 			compatible = "sec-nfc";
@@ -69,9 +75,7 @@
 		};
 	};
 
-	i2c@15{ /*SM5502 MUIC Chip node*/
-		/*Driver file: drivers/misc/sm5502.c*/
-		/* CONFIG_SM5502_MUIC*/
+	 i2c@15{ /*SM5502 Chip node (similar to tsu7621 muic)*/
                 cell-index = <15>;
                 compatible = "i2c-gpio";
                 gpios = <&msmgpio 14 0  /*SDA*/
@@ -104,6 +108,17 @@
 			compatible = "smb358,i2c";
 			reg = <0x6A>;
 		};
+		sec-fuelgauge@36 {
+			compatible = "sec-fuelgauge,i2c";
+			reg = <0x36>;
+			fuelgauge,fuel_int = <&msmgpio 46 0x1>;
+			fuelgauge,capacity_max = <1000>;
+			fuelgauge,capacity_max_margin = <50>;
+			fuelgauge,capacity_min = <0>;
+			fuelgauge,capacity_calculation_type = <0x17>;
+			fuelgauge,fuel_alert_soc = <1>;
+			/* fuelgaguge,repeated_fuelalert; */
+		};
        };
 
 
@@ -125,23 +140,19 @@
 			status = "okay";
 		};
 	};
-	i2c@24 {
-                cell-index = <24>;
-                compatible = "i2c-gpio";
-                gpios = <&msmgpio 20 0 /* sda */
-                                &msmgpio 21 0 /* scl */
-                >;
 
-                i2c-gpio,delay-us = <4>;
-
-                lp8556_backlight@2C {
-                                compatible = "lp8556,backlight-control";
-                                reg = <0x2C>;
-                                lp8556,scl-gpio = <&msmgpio 21 0x00>;
-                                lp8556,sda-gpio = <&msmgpio 20 0x00>;
-                };
-        };
-
+	i2c@33{
+		cell-index = <33>;
+		compatible = "i2c-gpio";
+		gpios = <&msmgpio 0 0
+			&msmgpio 1 0>;
+	sx9500-i2c@28 {
+			compatible = "sx9500-i2c";
+			reg = <0x28>;
+			interrupt-parent = <&msmgpio>;
+			sx9500-i2c,nirq-gpio = <&msmgpio 66 0x00>;
+		};
+	};
 	i2c@f9924000 { /* BLSP1 QUP2 */
 		compatible = "qcom,i2c-qup";
 		qcom,scl-gpio = <&msmgpio 7 0>;
@@ -171,6 +182,22 @@
 		status="disabled";
 	};
 
+	i2c@24 {
+                cell-index = <24>;
+                compatible = "i2c-gpio";
+                gpios = <&msmgpio 20 0 /* sda */
+                                &msmgpio 21 0 /* scl */
+                >;
+
+                i2c-gpio,delay-us = <4>;
+
+                lp8556_backlight@2C {
+                                compatible = "lp8556,backlight-control";
+                                reg = <0x2C>;
+                                lp8556,scl-gpio = <&msmgpio 21 0x00>;
+                                lp8556,sda-gpio = <&msmgpio 20 0x00>;
+                };
+        };
 	i2c@f9927000{ /* BLSP1 QUP5 Hardware ID BLSP5 */
 		compatible = "qcom,i2c-qup";
 		qcom,scl-gpio = <&msmgpio 19 0>;
@@ -282,7 +309,7 @@
 		battery,charger_name = "smb358";
 		battery,fuelgauge_name = "bms";
 		battery,technology = <2>; /* POWER_SUPPLY_TECHNOLOGY_LION */
-		battery,ta_int = <&msmgpio 115 0x1>;
+		battery,ta_int = <&msmgpio 119 0x1>;
 		battery,ta_irq_attr = <0x3>;
 
 		battery,chip_vendor = "QCOM";
@@ -326,7 +353,7 @@
 		battery,temp_high_recovery_lpm = <450>;
 		battery,temp_low_threshold_lpm = <(-50)>;
 		battery,temp_low_recovery_lpm = <0>;
-		battery,full_check_type = <2>; /* SEC_BATTERY_FULLCHARGED_FG_CURRENT */
+		battery,full_check_type = <2>; /* SEC_BATTERY_FULLCHARGED_FG_CURRENT */ 
 		battery,full_check_type_2nd = <3>; /* SEC_BATTERY_FULLCHARGED_TIME */
 		battery,full_check_count = <1>;
 		battery,chg_gpio_full_check = <0>;
@@ -337,7 +364,7 @@
 		   SEC_BATTERY_FULL_CONDITION_VCELL */
 		battery,full_condition_type = <13>;
 		battery,full_condition_soc = <95>;
-		battery,full_condition_vcell = <4250>;
+		battery,full_condition_vcell = <4300>;
 
 		battery,recharge_check_count = <1>;
 		battery,recharge_condition_type = <4>; /* SEC_BATTERY_RECHARGE_CONDITION_VCELL */
@@ -366,13 +393,6 @@
 			battery,full_check_current_1st = <223 0 223 223 223 223 223 223 0 223 223 223 223 0 223 223 223 223 223 223 223 0 0>;
 			battery,full_check_current_2nd = <2400 0 2400 2400 2400 2400 2400 2400 0 2400 2400 2400 2400 0 2400 2400 2400 2400 2400 2400 2400 0 0>;
 		};
-	};
-
-	memory_hole: qcom,msm-mem-hole {
-		     compatible = "qcom,msm-mem-hole";
-		     qcom,memblock-remove = <0x08400000 0x2000000
-					     0x0cb00000 0x2b00000 /* Increase TZ apps region to 6MB (SR #0133393) + 1MB reserved for TIMA logging at 0xd100000 */
-					     0x0fa00000 0x500000>; /* Address and Size of Hole */
 	};
 };
 
@@ -566,12 +586,12 @@
 	};
 
 	gpio@c400 { /* GPIO 5 */
-		qcom,mode = <1>;		/* Digital output */
-		qcom,output-type = <0>;	/* CMOS logic */
-		qcom,pull = <5>;		/* QPNP_PIN_PULL_NO */
-		qcom,vin-sel = <3>;		/* QPNP_PIN_VIN2 */
+		qcom,mode = <1>;                /* Digital output */
+		qcom,output-type = <0>; /* CMOS logic */
+		qcom,pull = <5>;                /* QPNP_PIN_PULL_NO */
+		qcom,vin-sel = <3>;             /* QPNP_PIN_VIN2 */
 		qcom,out-strength = <3>;/* QPNP_PIN_OUT_STRENGTH_HIGH */
-		qcom,src-sel = <2>;		/* QPNP_PIN_SEL_FUNC_1 */
+		qcom,src-sel = <2>;             /* QPNP_PIN_SEL_FUNC_1 */
 		qcom,master-en = <1>;
 	};
 
@@ -662,17 +682,6 @@
 		qcom,fast-avg-setup = <0>;
 	};
 
-	chan@17 {
-		label = "mpp8_div1";
-		reg = <0x17>;
-		qcom,decimation = <0>;
-		qcom,pre-div-channel-scaling = <1>;
-		qcom,calibration-type = "absolute";
-		qcom,scale-function = <0>;
-		qcom,hw-settle-time = <0>;
-		qcom,fast-avg-setup = <0>;
-		};
-
 	chan@27 {
 		label = "mpp8_div3";
 		reg = <0x27>;
@@ -712,7 +721,7 @@
 
 &slim_msm {
 	tapan_codec {
-		qcom,cdc-micbias1-ext-cap;
+		/*qcom,cdc-micbias1-ext-cap;*/
 		qcom,cdc-micbias-cfilt1-mv = <2800>;
 		qcom,cdc-micbias-cfilt2-mv = <2800>;
 		qcom,cdc-micbias-cfilt3-mv = <2800>;
@@ -724,10 +733,10 @@
 };
 
 &mdss_dsi0 {
-	qcom,dsi-pref-prim-pan = <&dsi_sdc_wxga_vid>;
+	qcom,dsi-pref-prim-pan = <&dsi_sdc_wxga_vid_lte>;
 };
 
-&dsi_sdc_wxga_vid {
+&dsi_sdc_wxga_vid_lte {
 	qcom,cont-splash-enabled;
 };
 

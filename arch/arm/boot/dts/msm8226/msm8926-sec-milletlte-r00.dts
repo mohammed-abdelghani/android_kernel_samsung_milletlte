@@ -19,13 +19,13 @@
  */
  
 /dts-v1/;
-/include/ "apq8026-v2.dtsi"
-/include/ "msm8226-sec-milletwifieur-r00.dtsi"
+/include/ "msm8926.dtsi"
+/include/ "msm8926-sec-milletlte-r00.dtsi"
 
 / {
-	model = "[MILLET-WIFI-EUR-OPEN] Rev-00-MTP-v2";
-	compatible = "qcom,apq8026-mtp", "qcom,apq8026", "qcom,mtp";
-	qcom,msm-id = <0xC708FF01 4 0x20000>;
+	model = "[MILLET-LTE-OPEN] Rev-00-MTP-v1";
+	compatible = "qcom,msm8226-mtp", "qcom,msm8226", "qcom,mtp";
+	qcom,msm-id = <0xC808FF01 0 0x10001>;
 };
 
 /{
@@ -33,9 +33,9 @@
         status = "disable";
         };
 
-        i2c@22 {
-                mc96fr332@50 {
-			mc96fr332,irda_led_en = <&msmgpio 116 0x00>;
+	i2c@22 {
+		mc96fr332@50 {
+			mc96fr332,irda_led_en = <&msmgpio 120 0x00>;
 		};
 	};
 };
@@ -74,20 +74,6 @@
 		status = "okay";
 	};
 
-	i2c@f9924000 { /* BLSP-1 QUP-2 */
-		cell-index = <2>;
-		compatible = "qcom,i2c-qup";
-		reg = <0xf9924000 0x1000>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-		reg-names = "qup_phys_addr";
-		interrupts = <0 96 0>;
-		interrupt-names = "qup_err_intr";
-		qcom,i2c-bus-freq = <100000>;
-		qcom,i2c-src-freq = <19200000>;
-                qcom,master-id = <86>;
-	};
-
 	i2c@f9928000 { /* BLSP1 QUP6 */
 		cell-index = <6>;
 		compatible = "qcom,i2c-qup";
@@ -97,6 +83,20 @@
 		reg = <0xf9928000 0x1000>;
 		interrupt-names = "qup_err_intr";
 		interrupts = <0 100 0>;
+		qcom,i2c-bus-freq = <100000>;
+		qcom,i2c-src-freq = <19200000>;
+                qcom,master-id = <86>;
+	};
+
+	i2c@f9924000 { /* BLSP-1 QUP-2 */
+		cell-index = <2>;
+		compatible = "qcom,i2c-qup";
+		reg = <0xf9924000 0x1000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg-names = "qup_phys_addr";
+		interrupts = <0 96 0>;
+		interrupt-names = "qup_err_intr";
 		qcom,i2c-bus-freq = <100000>;
 		qcom,i2c-src-freq = <19200000>;
                 qcom,master-id = <86>;
@@ -119,4 +119,13 @@
         };
 };
 
+&cci { 	
+	qcom,camera@0 {		
+		gpios = <&msmgpio 26 0>,
+			<&msmgpio 110 0>,	/*CAM_RESET*/
+			<&msmgpio 36 0>,	
+			<&pm8226_gpios 6 0>,
+			<&msmgpio 112 0>;
+	};
+};
 

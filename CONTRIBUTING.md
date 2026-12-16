@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 
-# Contributing — android_kernel_samsung_milletwifi
+# Contributing — android_kernel_samsung_milletlte
 
 <a id="english"></a>
 ## English
 
 ## How to contribute
 
-Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`), targeting `evox-10` or `main` as appropriate.
+Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_kernel_samsung_milletlte`), targeting `evox-10` or `main` as appropriate.
 
 ## Kernel code rules
 
@@ -35,7 +35,7 @@ Follow the existing history: short imperative subjects such as `kernel: enable t
 
 ## كيفية المساهمة
 
-قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`) مستهدفًا `evox-10` أو `main` حسب المناسبة.
+قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_kernel_samsung_milletlte`) مستهدفًا `evox-10` أو `main` حسب المناسبة.
 
 ## قواعد شيفرة النواة
 

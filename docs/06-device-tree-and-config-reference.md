@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 
-# Device tree and config reference — android_kernel_samsung_milletwifi
+# Device tree and config reference — android_kernel_samsung_milletlte
 
 <a id="english"></a>
 ## English
@@ -9,9 +9,9 @@
 
 | File | Used for | Notes |
 | ---- | -------- | ----- |
-| `evolution_milletwifi_defconfig` | Normal kernel image | Selected by `TARGET_KERNEL_CONFIG` in the device `BoardConfig.mk`. `CONFIG_LOCALVERSION=""`, `CONFIG_LOCALVERSION_AUTO=y`, `CONFIG_MODULES=y`. |
-| `evolution_milletwifi_recovery_defconfig` | Recovery kernel image | Selected by `TARGET_KERNEL_RECOVERY_CONFIG`. Same localversion/module settings. |
-| `msm8226-sec_milletwifi_defconfig` | Samsung-secured variant configuration | Present for reference/alternate builds; not referenced by the device tree. |
+| `evolution_milletlte_defconfig` | Normal kernel image | Selected by `TARGET_KERNEL_CONFIG` in the device `BoardConfig.mk`. `CONFIG_LOCALVERSION=""`, `CONFIG_LOCALVERSION_AUTO=y`, `CONFIG_MODULES=y`. |
+| `evolution_milletlte_recovery_defconfig` | Recovery kernel image | Selected by `TARGET_KERNEL_RECOVERY_CONFIG`. Same localversion/module settings. |
+| `msm8226-sec_milletlte_defconfig` | Samsung-secured variant configuration | Present for reference/alternate builds; not referenced by the device tree. |
 
 All three merge cleanly with `make ARCH=arm O=<dir> <name>` — verified on the documentation machine.
 
@@ -19,7 +19,7 @@ All three merge cleanly with `make ARCH=arm O=<dir> <name>` — verified on the 
 
 | Option | Value | Effect |
 | ------ | ----- | ------ |
-| `CONFIG_ARCH_MSM8226` | `y` | Enables MSM8226 machine support and the milletwifi DTS build rule. |
+| `CONFIG_ARCH_MSM8226` | `y` | Enables MSM8226 machine support and the milletlte DTS build rule. |
 | `CONFIG_ARCH_MSM8226_3G_WIFI` | `y` | MSM8226 3G/Wi-Fi variant. |
 | `CONFIG_MODULES` | `y` | Loadable kernel modules enabled. |
 | `CONFIG_ANDROID` | `y` | Android kernel options (binder, logger, etc.). |
@@ -35,12 +35,12 @@ All three merge cleanly with `make ARCH=arm O=<dir> <name>` — verified on the 
 
 | DTS | model string | Purpose |
 | --- | ------------ | ------- |
-| `msm8226-sec-milletwifieur-r00.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-00-MTP-v2` | Board revision 00 |
-| `msm8226-sec-milletwifieur-r01.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-01-MTP-v2` | Board revision 01 |
-| `msm8226-sec-milletwifieur-r02.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-02-MTP-v2` | Board revision 02 |
-| `msm8226-sec-milletwifieur-r03.dts` | `[MILLET-WIFI] Rev-03-MTP-v2` | Board revision 03 |
-| `msm8226-sec-milletwifieur-r04.dts` | `[MILLET-WIFI] Rev-04-MTP-v2` | Board revision 04 |
-| `msm8226-sec-milletwifieur-r05.dts` | `[MILLET-WIFI] Rev-05-MTP-v2` | Board revision 05 |
+| `msm8226-sec-milletlteeur-r00.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-00-MTP-v2` | Board revision 00 |
+| `msm8226-sec-milletlteeur-r01.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-01-MTP-v2` | Board revision 01 |
+| `msm8226-sec-milletlteeur-r02.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-02-MTP-v2` | Board revision 02 |
+| `msm8226-sec-milletlteeur-r03.dts` | `[MILLET-WIFI] Rev-03-MTP-v2` | Board revision 03 |
+| `msm8226-sec-milletlteeur-r04.dts` | `[MILLET-WIFI] Rev-04-MTP-v2` | Board revision 04 |
+| `msm8226-sec-milletlteeur-r05.dts` | `[MILLET-WIFI] Rev-05-MTP-v2` | Board revision 05 |
 
 Each `.dts` has a matching `.dtsi` holding revision deltas. Root `compatible` is `qcom,apq8026-mtp`, `qcom,apq8026`, `qcom,mtp`. `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi` is an additional camera-sensor include.
 
@@ -55,13 +55,13 @@ ARCH=arm scripts/kconfig/merge_config.sh arch/arm/configs/<device>_defconfig \
 
 ## Machine support
 
-- `arch/arm/mach-msm/board-millet-gpiomux.c` — milletwifi GPIO mux/pin configurations (`milletwifi_nc_gpio_cfgs`), built under `CONFIG_SEC_MILLET_PROJECT`.
+- `arch/arm/mach-msm/board-millet-gpiomux.c` — milletlte GPIO mux/pin configurations (`milletlte_nc_gpio_cfgs`), built under `CONFIG_SEC_MILLET_PROJECT`.
 - MSM8226 thermistor support objects in `arch/arm/mach-msm/Makefile`.
 - Millet-specific display (`drivers/video/msm/mdss/mdss_millet_panel.h`) and camera sensor headers (`drivers/media/platform/msm/camera_v2/sensor/*millet*`) exist in the driver tree.
 
 ## Hardware support map
 
-The following map was verified against `evolution_milletwifi_defconfig` (all options are `=y` unless noted). It links hardware blocks to the Kconfig options and driver paths responsible for them.
+The following map was verified against `evolution_milletlte_defconfig` (all options are `=y` unless noted). It links hardware blocks to the Kconfig options and driver paths responsible for them.
 
 | Block | Details | Kconfig / driver |
 | ----- | ------- | ---------------- |
@@ -79,7 +79,7 @@ The following map was verified against `evolution_milletwifi_defconfig` (all opt
 | Sensors | QPNP ADC, thermal | `CONFIG_SENSORS_QPNP_ADC_VOLTAGE`, `CONFIG_SEC_THERMISTOR` |
 | Connectivity | USB gadget/OTG, MUIC switch | `CONFIG_USB_GADGET`, `CONFIG_MUIC_SM5502_SUPPORT_LANHUB_TA` |
 | DVFS | CPU frequency / devfreq | `CONFIG_SEC_DVFS`, `CONFIG_CPU_FREQ_MSM` |
-| Board project | milletwifi machine files | `CONFIG_SEC_MILLET_PROJECT` |
+| Board project | milletlte machine files | `CONFIG_SEC_MILLET_PROJECT` |
 
 Items mentioned in earlier project notes but not confirmed in this defconfig were omitted; treat camera, sensor, and modem functionality as unverified until tested on hardware.
 
@@ -95,9 +95,9 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 
 | الملف | الاستخدام | ملاحظات |
 | ----- | --------- | ------- |
-| `evolution_milletwifi_defconfig` | صورة النواة العادية | يختاره `TARGET_KERNEL_CONFIG` في `BoardConfig.mk` الخاص بالجهاز. `CONFIG_LOCALVERSION=""` و`CONFIG_LOCALVERSION_AUTO=y` و`CONFIG_MODULES=y`. |
-| `evolution_milletwifi_recovery_defconfig` | صورة نواة الاسترداد | يختاره `TARGET_KERNEL_RECOVERY_CONFIG`. نفس إعدادات localversion/الوحدات. |
-| `msm8226-sec_milletwifi_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة Evolution X. |
+| `evolution_milletlte_defconfig` | صورة النواة العادية | يختاره `TARGET_KERNEL_CONFIG` في `BoardConfig.mk` الخاص بالجهاز. `CONFIG_LOCALVERSION=""` و`CONFIG_LOCALVERSION_AUTO=y` و`CONFIG_MODULES=y`. |
+| `evolution_milletlte_recovery_defconfig` | صورة نواة الاسترداد | يختاره `TARGET_KERNEL_RECOVERY_CONFIG`. نفس إعدادات localversion/الوحدات. |
+| `msm8226-sec_milletlte_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة Evolution X. |
 
 تندمج الملفات الثلاثة بنجاح عبر `make ARCH=arm O=<dir> <name>` — تم التحقق على جهاز التوثيق.
 
@@ -105,7 +105,7 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 
 | الخيار | القيمة | التأثير |
 | ------ | ------ | ------- |
-| `CONFIG_ARCH_MSM8226` | `y` | يفعّل دعم آلة MSM8226 وقاعدة بناء DTS الخاصة بـ milletwifi. |
+| `CONFIG_ARCH_MSM8226` | `y` | يفعّل دعم آلة MSM8226 وقاعدة بناء DTS الخاصة بـ milletlte. |
 | `CONFIG_ARCH_MSM8226_3G_WIFI` | `y` | متغير MSM8226 للجيل الثالث/Wi-Fi. |
 | `CONFIG_MODULES` | `y` | وحدات النواة القابلة للتحميل مفعّلة. |
 | `CONFIG_ANDROID` | `y` | خيارات نواة أندرويد (‏binder، logger، وغيرها). |
@@ -121,12 +121,12 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 
 | DTS | سلسلة model | الغرض |
 | --- | ----------- | ----- |
-| `msm8226-sec-milletwifieur-r00.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-00-MTP-v2` | إصدار اللوحة 00 |
-| `msm8226-sec-milletwifieur-r01.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-01-MTP-v2` | إصدار اللوحة 01 |
-| `msm8226-sec-milletwifieur-r02.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-02-MTP-v2` | إصدار اللوحة 02 |
-| `msm8226-sec-milletwifieur-r03.dts` | `[MILLET-WIFI] Rev-03-MTP-v2` | إصدار اللوحة 03 |
-| `msm8226-sec-milletwifieur-r04.dts` | `[MILLET-WIFI] Rev-04-MTP-v2` | إصدار اللوحة 04 |
-| `msm8226-sec-milletwifieur-r05.dts` | `[MILLET-WIFI] Rev-05-MTP-v2` | إصدار اللوحة 05 |
+| `msm8226-sec-milletlteeur-r00.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-00-MTP-v2` | إصدار اللوحة 00 |
+| `msm8226-sec-milletlteeur-r01.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-01-MTP-v2` | إصدار اللوحة 01 |
+| `msm8226-sec-milletlteeur-r02.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-02-MTP-v2` | إصدار اللوحة 02 |
+| `msm8226-sec-milletlteeur-r03.dts` | `[MILLET-WIFI] Rev-03-MTP-v2` | إصدار اللوحة 03 |
+| `msm8226-sec-milletlteeur-r04.dts` | `[MILLET-WIFI] Rev-04-MTP-v2` | إصدار اللوحة 04 |
+| `msm8226-sec-milletlteeur-r05.dts` | `[MILLET-WIFI] Rev-05-MTP-v2` | إصدار اللوحة 05 |
 
 لكل `.dts` ملف `.dtsi` مرافق يحمل فروق الإصدار. وجذر `compatible` هو `qcom,apq8026-mtp` و`qcom,apq8026` و`qcom,mtp`. ويوجد ترويسة حساس كاميرا إضافية `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi`.
 
@@ -141,13 +141,13 @@ ARCH=arm scripts/kconfig/merge_config.sh arch/arm/configs/<device>_defconfig \
 
 ## دعم الآلات
 
-- `arch/arm/mach-msm/board-millet-gpiomux.c` — تكوينات GPIO mux/pin الخاصة بـ milletwifi (`milletwifi_nc_gpio_cfgs`)، تُبنى تحت `CONFIG_SEC_MILLET_PROJECT`.
+- `arch/arm/mach-msm/board-millet-gpiomux.c` — تكوينات GPIO mux/pin الخاصة بـ milletlte (`milletlte_nc_gpio_cfgs`)، تُبنى تحت `CONFIG_SEC_MILLET_PROJECT`.
 - كائنات دعم مقياس الحرارة msm8226 في `arch/arm/mach-msm/Makefile`.
 - توجد في شجرة المشغّلات ملفات خاصة بـ millet للشاشة (`drivers/video/msm/mdss/mdss_millet_panel.h`) وترويسات حساسات الكاميرا (`drivers/media/platform/msm/camera_v2/sensor/*millet*`).
 
 ## خريطة دعم العتاد
 
-تربط الخريطة التالية كتل العتاد بخيارات Kconfig ومسارات المشغّلات المسؤولة عنها. تم التحقق منها مقابل `evolution_milletwifi_defconfig` (‏كل الخيارات `=y` ما لم يُذكر خلاف ذلك).
+تربط الخريطة التالية كتل العتاد بخيارات Kconfig ومسارات المشغّلات المسؤولة عنها. تم التحقق منها مقابل `evolution_milletlte_defconfig` (‏كل الخيارات `=y` ما لم يُذكر خلاف ذلك).
 
 | الكتلة | التفاصيل | Kconfig / المشغّل |
 | ------ | --------- | ----------------- |
@@ -165,7 +165,7 @@ ARCH=arm scripts/kconfig/merge_config.sh arch/arm/configs/<device>_defconfig \
 | الحساسات | QPNP ADC، حراري | `CONFIG_SENSORS_QPNP_ADC_VOLTAGE`، `CONFIG_SEC_THERMISTOR` |
 | الاتصال | USB gadget/OTG، مفتاح MUIC | `CONFIG_USB_GADGET`، `CONFIG_MUIC_SM5502_SUPPORT_LANHUB_TA` |
 | DVFS | تردد المعالج / devfreq | `CONFIG_SEC_DVFS`، `CONFIG_CPU_FREQ_MSM` |
-| مشروع اللوحة | ملفات آلة milletwifi | `CONFIG_SEC_MILLET_PROJECT` |
+| مشروع اللوحة | ملفات آلة milletlte | `CONFIG_SEC_MILLET_PROJECT` |
 
 حُذفت بنود ذكرتها ملاحظات المشروع السابقة ولم تتأكد في هذا الـ defconfig؛ وعامل وظائف الكاميرا والحساسات والمودم كغير متحققة حتى اختبارها على عتاد فعلي.
 

@@ -19,13 +19,13 @@
  */
  
 /dts-v1/;
-/include/ "apq8026-v2.dtsi"
-/include/ "msm8226-sec-milletwifieur-r03.dtsi"
+/include/ "msm8926.dtsi"
+/include/ "msm8926-sec-milletlte-r01.dtsi"
 
 / {
-	model = "[MILLET-WIFI] Rev-03-MTP-v2";
-	compatible = "qcom,apq8026-mtp", "qcom,apq8026", "qcom,mtp";
-	qcom,msm-id = <0xC708FF01 7 0x20000>;
+	model = "[MILLET-LTE-OPEN] Rev-01-MTP-v1";
+	compatible = "qcom,msm8226-mtp", "qcom,msm8226", "qcom,mtp";
+	qcom,msm-id = <0xC808FF01 1 0x10001>;
 };
 
 /{
@@ -33,9 +33,9 @@
         status = "disable";
         };
 
-        i2c@22 {
-                mc96fr332@50 {
-			mc96fr332,irda_led_en = <&msmgpio 116 0x00>;
+	i2c@22 {
+		mc96fr332@50 {
+			mc96fr332,irda_led_en = <&msmgpio 120 0x00>;
 		};
 	};
 };
@@ -101,7 +101,6 @@
 		qcom,i2c-src-freq = <19200000>;
                 qcom,master-id = <86>;
 	};
-
 	earjack {
                 /*Override GPIO properties*/
                 qcom,earjack-detect-gpio = <&msmgpio 69 0>;

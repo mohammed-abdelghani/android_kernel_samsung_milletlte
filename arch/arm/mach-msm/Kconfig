@@ -713,6 +713,13 @@ config SEC_MILLET_PROJECT
          Common flag for all the Millet Models and variants. Please use this flag for all
 	 the features common in all the Millet Variants(3G,LTE,Wifi & Carrier).
 
+config SEC_MILLETLTE_COMMON
+	bool "MILLET LTE Common"
+        default n
+        help
+         MSM8226 MODEL MILLET LTE Varaints common flag. Specific changes for differentiating
+	 between variants must be added in the MACH specific flag.
+
 config SEC_MILLETWIFI_COMMON
 	bool "Millet Wifi Common"
         default n
@@ -739,7 +746,28 @@ config MACH_MILLETWIFIUS_OPEN
         help
          MSM8226 Model Millet Wifi US Open Tab specific changes for differentiating
          it with the other models on the same MSM8x26 chipset.
-	 
+
+config MACH_MILLETLTE_OPEN
+	bool "MILLET LTE OPEN TAB"
+        default n
+        help
+         MSM8226 MODEL MILLET LTE OPEN TAB SM T-335 Specific changes for differentiating
+         it with the other models on the same MSM8x26 chipset.
+
+config MACH_MILLETLTE_ATT
+        bool "MILLET LTE ATT TAB"
+        default n
+        help
+         MSM8226 MODEL MILLET LTE ATT TAB SM-T337 Specific changes for differentiating
+         it with the other models on the same MSM8x26 chipset.
+
+config MACH_MILLETLTE_VZW
+	bool "MILLET LTE VZW TAB"
+        default n
+        help
+         MSM8226 MODEL MILLET LTE VZW TAB SM-T337 Specific changes for differentiating
+         it with the other models on the same MSM8x26 chipset.
+
 
 config SAMSUNG_PRODUCT_SHIP
 	bool "set up for product shipping"

@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Build kernel for Samsung Galaxy Tab 4 8.0 WiFi (milletwifi / SM-T330)
-# This tree is focused on milletwifi only.
+# Build kernel for Samsung Galaxy Tab 4 8.0 LTE (milletlte / SM-T335)
+# This tree is focused on milletlte only.
 #
 # Toolchain: expects an ARM cross toolchain. Place it at
 #   ./arm-linux-androideabi-4.9/bin/arm-linux-androideabi-
@@ -28,7 +28,7 @@ JOBS=$(nproc 2>/dev/null || echo 4)
 
 mkdir -p output
 
-make -C "$(pwd)" O=output evolution_milletwifi_defconfig
+make -C "$(pwd)" O=output evolution_milletlte_defconfig
 make -j"${JOBS}" -C "$(pwd)" O=output
 
 echo "Build complete. Outputs in output/arch/arm/boot/:"

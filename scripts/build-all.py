@@ -84,7 +84,7 @@ def update_config(file, str):
 def scan_configs():
     """Get the full list of defconfigs appropriate for this tree."""
     names = {}
-    # milletwifi-only tree: evolution + stock defconfigs
+    # milletlte-only tree: evolution + stock defconfigs
     arch_pats = (
         r'evolution_*_defconfig',
         r'msm8226-sec_defconfig',
@@ -152,9 +152,9 @@ def build(target):
 
     devnull = open('/dev/null', 'r')
     target_env = dict(make_env)
-    # stock build needs the milletwifi variant defconfig merged in
+    # stock build needs the milletlte variant defconfig merged in
     if target == 'msm8226-sec':
-        target_env['VARIANT_DEFCONFIG'] = 'msm8226-sec_milletwifi_defconfig'
+        target_env['VARIANT_DEFCONFIG'] = 'msm8226-sec_milletlte_defconfig'
     subprocess.check_call(['make', 'O=%s' % dest_dir,
         '%s_defconfig' % target], env=target_env, stdin=devnull)
     devnull.close()

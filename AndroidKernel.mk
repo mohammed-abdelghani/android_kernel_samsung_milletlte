@@ -1,5 +1,5 @@
 #Android makefile to build kernel as a part of Android Build
-#Focused on Samsung Galaxy Tab 4 8.0 WiFi (milletwifi / SM-T330) only.
+#Focused on Samsung Galaxy Tab 4 8.0 LTE (milletlte / SM-T335) only.
 PERL		= perl
 
 KERNEL_TARGET := $(strip $(INSTALLED_KERNEL_TARGET))
@@ -23,8 +23,8 @@ KERNEL_IMG=$(KERNEL_OUT)/arch/arm/boot/Image
 
 USE_MODULE ?= $(shell $(PERL) -e '$$of = "n"; while (<>) { if (/CONFIG_MODULES=y/) { $$of = "y"; break; } } print $$of;' $(KERNEL_CONFIG))
 
-# milletwifi (Galaxy Tab 4 8.0 WiFi) device tree files
-DTS_FILES = $(wildcard $(TOP)/kernel/arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur*.dts)
+# milletlte (Galaxy Tab 4 8.0 LTE) device tree files
+DTS_FILES = $(wildcard $(TOP)/kernel/arch/arm/boot/dts/msm8226/msm8926-sec-milletlte*.dts)
 
 DTS_FILE = $(lastword $(subst /, ,$(1)))
 DTB_FILE = $(addprefix $(KERNEL_OUT)/arch/arm/boot/,$(patsubst %.dts,%.dtb,$(call DTS_FILE,$(1))))

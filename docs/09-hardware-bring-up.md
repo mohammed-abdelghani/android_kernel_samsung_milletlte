@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 
-# Hardware bring-up — android_kernel_samsung_milletwifi
+# Hardware bring-up — android_kernel_samsung_milletlte
 
 <a id="english"></a>
 ## English
@@ -9,7 +9,7 @@ This checklist covers kernel-level verification steps that could not be executed
 
 ## Preconditions
 
-- `milletwifi` device with unlocked bootloader.
+- `milletlte` device with unlocked bootloader.
 - `boot.img` built from this kernel (normal or recovery defconfig) plus matching DTB.
 - `adb`/`fastboot` from Android SDK platform-tools.
 
@@ -18,7 +18,7 @@ This checklist covers kernel-level verification steps that could not be executed
 Attach a UART adapter to the tablet's service points. The console device is determined by `chosen`/`stdout-path`/`bootargs` in the DTS (`arch/arm/boot/dts/msm8226/`). Capture from power-on and verify:
 
 - Kernel version banner reports `Linux version 3.4.113`.
-- No `Error: unrecognized/unsupported` DTB warnings for the milletwifi nodes.
+- No `Error: unrecognized/unsupported` DTB warnings for the milletlte nodes.
 - `Freeing unused kernel memory` appears (successful boot to init).
 
 ## Boot verification (not executed)
@@ -69,7 +69,7 @@ With six SKU revisions compiled in, confirm the bootloader picks the DTB matchin
 
 ## المتطلبات المسبقة
 
-- جهاز `milletwifi` بمُحمِّل إقلاع مفتوح.
+- جهاز `milletlte` بمُحمِّل إقلاع مفتوح.
 - `boot.img` مبنية من هذه النواة (‏defconfig عادية أو استرداد) مع DTB مطابق.
 - `adb`/`fastboot` من Android SDK platform-tools.
 
@@ -78,7 +78,7 @@ With six SKU revisions compiled in, confirm the bootloader picks the DTB matchin
 وصّل محوّل UART بنقاط الخدمة في الجهاز اللوحي. يحدد جهاز وحدة التحكم قيم `chosen`/`stdout-path`/`bootargs` في DTS (`arch/arm/boot/dts/msm8226/`). التقط السجل من لحظة التشغيل وتحقق من:
 
 - لافتة إصدار النواة تُظهر `Linux version 3.4.113`.
-- عدم وجود تحذيرات `Error: unrecognized/unsupported` لعقد milletwifi في DTB.
+- عدم وجود تحذيرات `Error: unrecognized/unsupported` لعقد milletlte في DTB.
 - ظهور `Freeing unused kernel memory` (‏إقلاع ناجح حتى init).
 
 ## التحقق من الإقلاع (غير منفَّذ)

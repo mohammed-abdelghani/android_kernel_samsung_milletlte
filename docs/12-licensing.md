@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 
-# Licensing — android_kernel_samsung_milletwifi
+# Licensing — android_kernel_samsung_milletlte
 
 <a id="english"></a>
 ## English

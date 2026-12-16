@@ -1,21 +1,21 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
 
-# android_kernel_samsung_milletwifi
+# android_kernel_samsung_milletlte
 
 <a id="english"></a>
 ## English
 
-Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi), used by the Evolution X port.
+Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletlte), used by the Evolution X port.
 
 [العربية](#arabic)
 
 ## Overview
 
-This repository contains a Linux 3.4.113 kernel tree derived from the Samsung/Qualcomm MSM8226 (Snapdragon 400) platform sources, trimmed and tuned for the `milletwifi` device (SM-T330). It provides:
+This repository contains a Linux 3.4.113 kernel tree derived from the Samsung/Qualcomm MSM8226 (Snapdragon 400) platform sources, trimmed and tuned for the `milletlte` device (SM-T335). It provides:
 
-- Three ARM defconfigs: `evolution_milletwifi_defconfig` (normal image), `evolution_milletwifi_recovery_defconfig` (recovery image), and `msm8226-sec_milletwifi_defconfig`.
-- Device-tree sources for six board revisions (`msm8226-sec-milletwifieur-r00` through `r05`) under `arch/arm/boot/dts/msm8226/`.
-- MSM8226 machine support including `board-millet-gpiomux.c` pin-mux configuration for milletwifi.
+- Three ARM defconfigs: `evolution_milletlte_defconfig` (normal image), `evolution_milletlte_recovery_defconfig` (recovery image), and `msm8226-sec_milletlte_defconfig`.
+- Device-tree sources for six board revisions (`msm8226-sec-milletlteeur-r00` through `r05`) under `arch/arm/boot/dts/msm8226/`.
+- MSM8226 machine support including `board-millet-gpiomux.c` pin-mux configuration for milletlte.
 - Two build paths: a standalone script (`build_kernel.sh`) for direct kernel builds, and `AndroidKernel.mk` for builds inside an Android source tree.
 - Android config fragments in `android/configs/` per the kernel's Android configuration guide.
 
@@ -50,7 +50,7 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file | defconfig | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | -------- | --------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (six SKU revisions r00–r05) | `arch/arm/configs/evolution_milletwifi_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
+| milletlte / SM-T335 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (six SKU revisions r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
@@ -60,7 +60,7 @@ Requirements for a standalone build: an ARM cross toolchain (`arm-linux-androide
 # Standalone build (from repository root):
 ./build_kernel.sh
 # or manually:
-make ARCH=arm O=output evolution_milletwifi_defconfig
+make ARCH=arm O=output evolution_milletlte_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
@@ -69,7 +69,7 @@ make -j"$(nproc)" ARCH=arm O=output
 ## Repository layout
 
 ```
-android_kernel_samsung_milletwifi/
+android_kernel_samsung_milletlte/
 ├── Makefile                  # kernel version 3.4.113, top-level build
 ├── arch/arm/                 # ARM architecture, MSM8226 machine, DTS
 ├── android/                  # Android config fragments (android-base/recommended.cfg)
@@ -112,7 +112,7 @@ A wrong kernel image or DTB can prevent the device from booting; recovery requir
 
 ## Contributing and security reporting
 
-Contributions are submitted as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`). Upstream kernel contribution rules (including `scripts/checkpatch.pl` style) apply to kernel code; see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Contributions are submitted as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_kernel_samsung_milletlte`). Upstream kernel contribution rules (including `scripts/checkpatch.pl` style) apply to kernel code; see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -130,17 +130,17 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 ## العربية
 
-نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏)، المستخدمة في نقل Evolution X.
+نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletlte‏)، المستخدمة في نقل Evolution X.
 
 [English](#english)
 
 ## نظرة عامة
 
-يحتوي هذا المستودع على شجرة نواة Linux 3.4.113 مشتقة من مصادر منصة Samsung/Qualcomm MSM8226 (‏Snapdragon 400‏)، ومقتطعة ومضبوطة لجهاز `milletwifi` (‏SM-T330‏). ويوفّر:
+يحتوي هذا المستودع على شجرة نواة Linux 3.4.113 مشتقة من مصادر منصة Samsung/Qualcomm MSM8226 (‏Snapdragon 400‏)، ومقتطعة ومضبوطة لجهاز `milletlte` (‏SM-T335‏). ويوفّر:
 
-- ثلاثة defconfig لمعمارية ARM: `evolution_milletwifi_defconfig` (‏الصورة العادية)، و`evolution_milletwifi_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_milletwifi_defconfig`.
-- مصادر شجرة الأجهزة لستة إصدارات لوحة (`msm8226-sec-milletwifieur-r00` إلى `r05`) تحت `arch/arm/boot/dts/msm8226/`.
-- دعم منصة MSM8226 بما فيه `board-millet-gpiomux.c` لتكوين الأطراف (pin-mux) الخاص بـ milletwifi.
+- ثلاثة defconfig لمعمارية ARM: `evolution_milletlte_defconfig` (‏الصورة العادية)، و`evolution_milletlte_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_milletlte_defconfig`.
+- مصادر شجرة الأجهزة لستة إصدارات لوحة (`msm8226-sec-milletlteeur-r00` إلى `r05`) تحت `arch/arm/boot/dts/msm8226/`.
+- دعم منصة MSM8226 بما فيه `board-millet-gpiomux.c` لتكوين الأطراف (pin-mux) الخاص بـ milletlte.
 - مسارا بناء: سكربت مستقل (`build_kernel.sh`) لبناء النواة مباشرة، و`AndroidKernel.mk` للبناء داخل شجرة مصدر أندرويد.
 - أجزاء تهيئة أندرويد في `android/configs/` وفق دليل تهيئة النواة الخاص بأندرويد.
 
@@ -184,7 +184,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS | defconfig | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ------- | --------- | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (‏ستة إصدارات SKU‏ r00–r05) | `arch/arm/configs/evolution_milletwifi_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (‏ستة إصدارات SKU‏ r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
@@ -194,7 +194,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 # بناء مستقل (من جذر المستودع):
 ./build_kernel.sh
 # أو يدويًا:
-make ARCH=arm O=output evolution_milletwifi_defconfig
+make ARCH=arm O=output evolution_milletlte_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
@@ -203,7 +203,7 @@ make -j"$(nproc)" ARCH=arm O=output
 ## هيكل المستودع
 
 ```
-android_kernel_samsung_milletwifi/
+android_kernel_samsung_milletlte/
 ├── Makefile                  # إصدار النواة 3.4.113، البناء الجذري
 ├── arch/arm/                 # معمارية ARM، آلة MSM8226، ملفات DTS
 ├── android/                  # أجزاء تهيئة أندرويد (‏android-base/recommended.cfg)
@@ -246,7 +246,7 @@ android_kernel_samsung_milletwifi/
 
 ## المساهمة والإبلاغ الأمني
 
-تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`). وتسري قواعد المساهمة في النواة من المنبع (‏بما فيها أسلوب `scripts/checkpatch.pl`‏) على شيفرة النواة؛ راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
+تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_kernel_samsung_milletlte`). وتسري قواعد المساهمة في النواة من المنبع (‏بما فيها أسلوب `scripts/checkpatch.pl`‏) على شيفرة النواة؛ راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
 
 ## الترخيص
 
