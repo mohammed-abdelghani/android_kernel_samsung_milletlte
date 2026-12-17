@@ -10,7 +10,7 @@
 - Kernel source is licensed under GPL-2.0; see `COPYING`.
 - Device-tree and machine files derive from The Linux Foundation / Code Aurora Forum MSM8226 platform code and Samsung downstream sources, per file headers.
 - The kernel tree is based on Linux 3.4.113 ("Saber-toothed Squirrel").
-- Device hardware: Samsung Galaxy Tab 4 8.0 Wi-Fi (SM-T335), Qualcomm MSM8226.
+- Device hardware: Samsung Galaxy Tab 4 8.0 LTE (SM-T335), Qualcomm MSM8226.
 
 ---
 
@@ -25,6 +25,6 @@
 - شيفرة النواة مرخّصة بـ GPL-2.0؛ راجع `COPYING`.
 - ملفات شجرة الأجهزة والآلات مشتقة من شيفرة منصة MSM8226 الخاصة بـ The Linux Foundation / Code Aurora Forum ومصادر Samsung اللاحقة، وفق رؤوس الملفات.
 - شجرة النواة مبنية على Linux 3.4.113 (‏"Saber-toothed Squirrel").
-- عتاد الجهاز: Samsung Galaxy Tab 4 8.0 Wi-Fi (‏SM-T335) بمعالج Qualcomm MSM8226.
+- عتاد الجهاز: Samsung Galaxy Tab 4 8.0 LTE (‏SM-T335) بمعالج Qualcomm MSM8226.
 
 </div>
