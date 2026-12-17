@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletlte), used by the crDroid 11 port.
+Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 LTE (milletlte), used by the crDroid 11 port.
 
 [العربية](#arabic)
 
@@ -13,8 +13,8 @@ Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletlte), used by the
 
 This repository contains a Linux 3.4.113 kernel tree derived from the Samsung/Qualcomm MSM8226 (Snapdragon 400) platform sources, trimmed and tuned for the `milletlte` device (SM-T335). It provides:
 
-- Three ARM defconfigs: `evolution_milletlte_defconfig` (normal image), `evolution_milletlte_recovery_defconfig` (recovery image), and `msm8226-sec_milletlte_defconfig`.
-- Device-tree sources for six board revisions (`msm8226-sec-milletlteeur-r00` through `r05`) under `arch/arm/boot/dts/msm8226/`.
+- Three ARM defconfigs: `crdroid_milletlte_defconfig` (normal image), `crdroid_milletlte_recovery_defconfig` (recovery image), and `msm8226-sec_milletlte_defconfig`.
+- Device-tree sources for five board revisions (`msm8926-sec-milletlte-r00` through `r04`) under `arch/arm/boot/dts/msm8226/`.
 - MSM8226 machine support including `board-millet-gpiomux.c` pin-mux configuration for milletlte.
 - Two build paths: a standalone script (`build_kernel.sh`) for direct kernel builds, and `AndroidKernel.mk` for builds inside an Android source tree.
 - Android config fragments in `android/configs/` per the kernel's Android configuration guide.
@@ -42,7 +42,7 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the tree layout and b
 flowchart LR
     BL["Bootloader (stock)"] --> BI["boot.img<br/>zImage + appended DTB"]
     BI --> AU["Android userspace<br/>(crDroid 11)"]
-    BI --> DTB["6x DTB (r00-r05)<br/>built by AndroidKernel.mk / build_kernel.sh"]
+    BI --> DTB["5x DTB (r00-r04)<br/>built by AndroidKernel.mk / build_kernel.sh"]
     BI --> KM["Kernel modules<br/>.ko, vendor"]
 ```
 
@@ -50,7 +50,7 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file | defconfig | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | -------- | --------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletlte / SM-T335 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (six SKU revisions r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
+| milletlte / SM-T335 (Tab 4 8.0 LTE) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (five SKU revisions r00–r04) | `arch/arm/configs/crdroid_milletlte_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
@@ -60,7 +60,7 @@ Requirements for a standalone build: an ARM cross toolchain (`arm-linux-androide
 # Standalone build (from repository root):
 ./build_kernel.sh
 # or manually:
-make ARCH=arm O=output evolution_milletlte_defconfig
+make ARCH=arm O=output crdroid_milletlte_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
@@ -130,7 +130,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 ## العربية
 
-نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletlte‏)، المستخدمة في نقل crDroid 11.
+نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 LTE (‏milletlte‏)، المستخدمة في نقل crDroid 11.
 
 [English](#english)
 
@@ -138,8 +138,8 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 يحتوي هذا المستودع على شجرة نواة Linux 3.4.113 مشتقة من مصادر منصة Samsung/Qualcomm MSM8226 (‏Snapdragon 400‏)، ومقتطعة ومضبوطة لجهاز `milletlte` (‏SM-T335‏). ويوفّر:
 
-- ثلاثة defconfig لمعمارية ARM: `evolution_milletlte_defconfig` (‏الصورة العادية)، و`evolution_milletlte_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_milletlte_defconfig`.
-- مصادر شجرة الأجهزة لستة إصدارات لوحة (`msm8226-sec-milletlteeur-r00` إلى `r05`) تحت `arch/arm/boot/dts/msm8226/`.
+- ثلاثة defconfig لمعمارية ARM: `crdroid_milletlte_defconfig` (‏الصورة العادية)، و`crdroid_milletlte_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_milletlte_defconfig`.
+- مصادر شجرة الأجهزة لخمسة إصدارات لوحة (`msm8926-sec-milletlte-r00` إلى `r04`) تحت `arch/arm/boot/dts/msm8226/`.
 - دعم منصة MSM8226 بما فيه `board-millet-gpiomux.c` لتكوين الأطراف (pin-mux) الخاص بـ milletlte.
 - مسارا بناء: سكربت مستقل (`build_kernel.sh`) لبناء النواة مباشرة، و`AndroidKernel.mk` للبناء داخل شجرة مصدر أندرويد.
 - أجزاء تهيئة أندرويد في `android/configs/` وفق دليل تهيئة النواة الخاص بأندرويد.
@@ -172,8 +172,8 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
                     +--------------+--------------+
                     |                             |
             +-------v--------+            +-------v--------+
-            | 6x DTB (r00-   |            | Kernel modules |
-            | r05) built by  |            | (.ko, vendor)  |
+            | 5x DTB (r00-   |            | Kernel modules |
+            | r04) built by  |            | (.ko, vendor)  |
             | AndroidKernel  |            +----------------+
             | .mk / build_   |
             | kernel.sh      |
@@ -184,7 +184,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS | defconfig | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ------- | --------- | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletlte / SM-T335 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` (‏ستة إصدارات SKU‏ r00–r05) | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏خمسة إصدارات SKU‏ r00–r04) | `arch/arm/configs/crdroid_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
@@ -194,7 +194,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 # بناء مستقل (من جذر المستودع):
 ./build_kernel.sh
 # أو يدويًا:
-make ARCH=arm O=output evolution_milletlte_defconfig
+make ARCH=arm O=output crdroid_milletlte_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
