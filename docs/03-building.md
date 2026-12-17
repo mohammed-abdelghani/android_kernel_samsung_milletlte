@@ -40,7 +40,7 @@ export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
 make O=output evolution_milletlte_defconfig   # verified: writes .config
 make -j"$(nproc)" O=output                    # requires cross toolchain
-make O=output arch/arm/boot/msm8226-sec-milletlteeur-r00.dtb  # single DTB (needs scripts/dtc)
+make O=output arch/arm/boot/msm8926-sec-milletlte-r00.dtb  # single DTB (needs scripts/dtc)
 ```
 
 ## Defconfig verification (executed)
@@ -115,7 +115,7 @@ export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
 make O=output evolution_milletlte_defconfig   # تم التحقق: يكتب .config
 make -j"$(nproc)" O=output                    # يتطلب سلسلة الأدوات العرضية
-make O=output arch/arm/boot/msm8226-sec-milletlteeur-r00.dtb  # DTB واحد (يحتاج scripts/dtc)
+make O=output arch/arm/boot/msm8926-sec-milletlte-r00.dtb  # DTB واحد (يحتاج scripts/dtc)
 ```
 
 ## التحقق من defconfig (‏منفَّذ)
