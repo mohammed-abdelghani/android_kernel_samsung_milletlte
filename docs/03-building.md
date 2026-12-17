@@ -40,7 +40,7 @@ export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
 make O=output evolution_milletlte_defconfig   # verified: writes .config
 make -j"$(nproc)" O=output                    # requires cross toolchain
-make O=output arch/arm/boot/msm8226-sec-milletlteeur-r00.dtb  # single DTB (needs scripts/dtc)
+make O=output arch/arm/boot/msm8926-sec-milletlte-r00.dtb  # single DTB (needs scripts/dtc)
 ```
 
 ## Defconfig verification (executed)
@@ -57,7 +57,7 @@ Each printed `configuration written to .config` and exited 0.
 
 ## Building inside an Android tree
 
-When the kernel repository sits at `kernel/` in a Evolution X tree, `device/samsung/milletlte/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `evolution_milletlte_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
+When the kernel repository sits at `kernel/` in a Android tree, `device/samsung/milletlte/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `evolution_milletlte_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
 
 ## CI
 
@@ -115,7 +115,7 @@ export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
 make O=output evolution_milletlte_defconfig   # تم التحقق: يكتب .config
 make -j"$(nproc)" O=output                    # يتطلب سلسلة الأدوات العرضية
-make O=output arch/arm/boot/msm8226-sec-milletlteeur-r00.dtb  # DTB واحد (يحتاج scripts/dtc)
+make O=output arch/arm/boot/msm8926-sec-milletlte-r00.dtb  # DTB واحد (يحتاج scripts/dtc)
 ```
 
 ## التحقق من defconfig (‏منفَّذ)
@@ -132,7 +132,7 @@ make ARCH=arm O=output evolution_milletlte_recovery_defconfig
 
 ## البناء داخل شجرة أندرويد
 
-عندما يقع مستودع النواة في `kernel/` داخل شجرة Evolution X، يشير `BoardConfig.mk` الخاص بالجهاز إلى `evolution_milletlte_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
+عندما يقع مستودع النواة في `kernel/` داخل شجرة Android، يشير `BoardConfig.mk` الخاص بالجهاز إلى `evolution_milletlte_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
 
 ## التكامل المستمر (CI)
 

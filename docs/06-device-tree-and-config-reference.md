@@ -20,7 +20,10 @@ All three merge cleanly with `make ARCH=arm O=<dir> <name>` — verified on the 
 | Option | Value | Effect |
 | ------ | ----- | ------ |
 | `CONFIG_ARCH_MSM8226` | `y` | Enables MSM8226 machine support and the milletlte DTS build rule. |
-| `CONFIG_ARCH_MSM8226_3G_WIFI` | `y` | MSM8226 3G/Wi-Fi variant. |
+| `CONFIG_ARCH_MSM8926_LTE` | `y` | MSM8926 LTE variant (LTE modem platform). |
+| `CONFIG_SEC_MILLETLTE_COMMON` | `y` | Shared millet LTE machine configuration. |
+| `CONFIG_MACH_MILLETLTE_OPEN` | `y` | Open-market millet LTE board variant. |
+| `CONFIG_SEC_MILLET_PROJECT` | `y` | millet-family project support (gpiomux, panel, sensors). |
 | `CONFIG_MODULES` | `y` | Loadable kernel modules enabled. |
 | `CONFIG_ANDROID` | `y` | Android kernel options (binder, logger, etc.). |
 | `CONFIG_ANDROID_BINDER_DEVICES` | `binder,hwbinder,vndbinder` | Binder device nodes. |
@@ -35,14 +38,13 @@ All three merge cleanly with `make ARCH=arm O=<dir> <name>` — verified on the 
 
 | DTS | model string | Purpose |
 | --- | ------------ | ------- |
-| `msm8226-sec-milletlteeur-r00.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-00-MTP-v2` | Board revision 00 |
-| `msm8226-sec-milletlteeur-r01.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-01-MTP-v2` | Board revision 01 |
-| `msm8226-sec-milletlteeur-r02.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-02-MTP-v2` | Board revision 02 |
-| `msm8226-sec-milletlteeur-r03.dts` | `[MILLET-WIFI] Rev-03-MTP-v2` | Board revision 03 |
-| `msm8226-sec-milletlteeur-r04.dts` | `[MILLET-WIFI] Rev-04-MTP-v2` | Board revision 04 |
-| `msm8226-sec-milletlteeur-r05.dts` | `[MILLET-WIFI] Rev-05-MTP-v2` | Board revision 05 |
+| `msm8926-sec-milletlte-r00.dts` | `[MILLET-LTE-OPEN] Rev-00-MTP-v1` | Board revision 00 |
+| `msm8926-sec-milletlte-r01.dts` | `[MILLET-LTE-OPEN] Rev-01-MTP-v1` | Board revision 01 |
+| `msm8926-sec-milletlte-r02.dts` | `[MILLET-LTE-OPEN] Rev-02-MTP-v1` | Board revision 02 |
+| `msm8926-sec-milletlte-r03.dts` | `[MILLET-LTE-OPEN] Rev-03-MTP-v1` | Board revision 03 |
+| `msm8926-sec-milletlte-r04.dts` | `[MILLET-LTE-OPEN] Rev-04-MTP-v1` | Board revision 04 |
 
-Each `.dts` has a matching `.dtsi` holding revision deltas. Root `compatible` is `qcom,apq8026-mtp`, `qcom,apq8026`, `qcom,mtp`. `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi` is an additional camera-sensor include.
+Each `.dts` has a matching `.dtsi` holding revision deltas. Root `compatible` is `qcom,msm8226-mtp`, `qcom,msm8226`, `qcom,mtp`. `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi` is an additional camera-sensor include.
 
 ## Android config fragments (`android/configs/`)
 
@@ -55,7 +57,7 @@ ARCH=arm scripts/kconfig/merge_config.sh arch/arm/configs/<device>_defconfig \
 
 ## Machine support
 
-- `arch/arm/mach-msm/board-millet-gpiomux.c` — milletlte GPIO mux/pin configurations (`milletlte_nc_gpio_cfgs`), built under `CONFIG_SEC_MILLET_PROJECT`.
+- `arch/arm/mach-msm/board-millet-gpiomux.c` — milletlte GPIO mux/pin configurations (`millet_nc_gpio_cfgs`), built under `CONFIG_SEC_MILLET_PROJECT`.
 - MSM8226 thermistor support objects in `arch/arm/mach-msm/Makefile`.
 - Millet-specific display (`drivers/video/msm/mdss/mdss_millet_panel.h`) and camera sensor headers (`drivers/media/platform/msm/camera_v2/sensor/*millet*`) exist in the driver tree.
 
@@ -97,7 +99,7 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 | ----- | --------- | ------- |
 | `evolution_milletlte_defconfig` | صورة النواة العادية | يختاره `TARGET_KERNEL_CONFIG` في `BoardConfig.mk` الخاص بالجهاز. `CONFIG_LOCALVERSION=""` و`CONFIG_LOCALVERSION_AUTO=y` و`CONFIG_MODULES=y`. |
 | `evolution_milletlte_recovery_defconfig` | صورة نواة الاسترداد | يختاره `TARGET_KERNEL_RECOVERY_CONFIG`. نفس إعدادات localversion/الوحدات. |
-| `msm8226-sec_milletlte_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة Evolution X. |
+| `msm8226-sec_milletlte_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة Android. |
 
 تندمج الملفات الثلاثة بنجاح عبر `make ARCH=arm O=<dir> <name>` — تم التحقق على جهاز التوثيق.
 
@@ -106,7 +108,10 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 | الخيار | القيمة | التأثير |
 | ------ | ------ | ------- |
 | `CONFIG_ARCH_MSM8226` | `y` | يفعّل دعم آلة MSM8226 وقاعدة بناء DTS الخاصة بـ milletlte. |
-| `CONFIG_ARCH_MSM8226_3G_WIFI` | `y` | متغير MSM8226 للجيل الثالث/Wi-Fi. |
+| `CONFIG_ARCH_MSM8926_LTE` | `y` | متغير MSM8926 LTE (‏منصة مودم LTE). |
+| `CONFIG_SEC_MILLETLTE_COMMON` | `y` | تهيئة آلة millet LTE المشتركة. |
+| `CONFIG_MACH_MILLETLTE_OPEN` | `y` | متغير لوحة millet LTE للسوق المفتوح. |
+| `CONFIG_SEC_MILLET_PROJECT` | `y` | دعم مشروع عائلة millet (‏gpiomux والشاشة والحساسات). |
 | `CONFIG_MODULES` | `y` | وحدات النواة القابلة للتحميل مفعّلة. |
 | `CONFIG_ANDROID` | `y` | خيارات نواة أندرويد (‏binder، logger، وغيرها). |
 | `CONFIG_ANDROID_BINDER_DEVICES` | `binder,hwbinder,vndbinder` | عُقد أجهزة binder. |
@@ -121,14 +126,13 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 
 | DTS | سلسلة model | الغرض |
 | --- | ----------- | ----- |
-| `msm8226-sec-milletlteeur-r00.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-00-MTP-v2` | إصدار اللوحة 00 |
-| `msm8226-sec-milletlteeur-r01.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-01-MTP-v2` | إصدار اللوحة 01 |
-| `msm8226-sec-milletlteeur-r02.dts` | `[MILLET-WIFI-EUR-OPEN] Rev-02-MTP-v2` | إصدار اللوحة 02 |
-| `msm8226-sec-milletlteeur-r03.dts` | `[MILLET-WIFI] Rev-03-MTP-v2` | إصدار اللوحة 03 |
-| `msm8226-sec-milletlteeur-r04.dts` | `[MILLET-WIFI] Rev-04-MTP-v2` | إصدار اللوحة 04 |
-| `msm8226-sec-milletlteeur-r05.dts` | `[MILLET-WIFI] Rev-05-MTP-v2` | إصدار اللوحة 05 |
+| `msm8926-sec-milletlte-r00.dts` | `[MILLET-LTE-OPEN] Rev-00-MTP-v1` | إصدار اللوحة 00 |
+| `msm8926-sec-milletlte-r01.dts` | `[MILLET-LTE-OPEN] Rev-01-MTP-v1` | إصدار اللوحة 01 |
+| `msm8926-sec-milletlte-r02.dts` | `[MILLET-LTE-OPEN] Rev-02-MTP-v1` | إصدار اللوحة 02 |
+| `msm8926-sec-milletlte-r03.dts` | `[MILLET-LTE-OPEN] Rev-03-MTP-v1` | إصدار اللوحة 03 |
+| `msm8926-sec-milletlte-r04.dts` | `[MILLET-LTE-OPEN] Rev-04-MTP-v1` | إصدار اللوحة 04 |
 
-لكل `.dts` ملف `.dtsi` مرافق يحمل فروق الإصدار. وجذر `compatible` هو `qcom,apq8026-mtp` و`qcom,apq8026` و`qcom,mtp`. ويوجد ترويسة حساس كاميرا إضافية `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi`.
+لكل `.dts` ملف `.dtsi` مرافق يحمل فروق الإصدار. وجذر `compatible` هو `qcom,msm8226-mtp` و`qcom,msm8226` و`qcom,mtp`. ويوجد ترويسة حساس كاميرا إضافية `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi`.
 
 ## أجزاء تهيئة أندرويد (`android/configs/`)
 
@@ -141,7 +145,7 @@ ARCH=arm scripts/kconfig/merge_config.sh arch/arm/configs/<device>_defconfig \
 
 ## دعم الآلات
 
-- `arch/arm/mach-msm/board-millet-gpiomux.c` — تكوينات GPIO mux/pin الخاصة بـ milletlte (`milletlte_nc_gpio_cfgs`)، تُبنى تحت `CONFIG_SEC_MILLET_PROJECT`.
+- `arch/arm/mach-msm/board-millet-gpiomux.c` — تكوينات GPIO mux/pin الخاصة بـ milletlte (`millet_nc_gpio_cfgs`)، تُبنى تحت `CONFIG_SEC_MILLET_PROJECT`.
 - كائنات دعم مقياس الحرارة msm8226 في `arch/arm/mach-msm/Makefile`.
 - توجد في شجرة المشغّلات ملفات خاصة بـ millet للشاشة (`drivers/video/msm/mdss/mdss_millet_panel.h`) وترويسات حساسات الكاميرا (`drivers/media/platform/msm/camera_v2/sensor/*millet*`).
 

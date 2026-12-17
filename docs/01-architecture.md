@@ -15,7 +15,7 @@ This document describes the structure of this kernel tree and how it is built fo
 | ---- | ---- |
 | `Makefile` | Top-level kernel makefile; `VERSION=3`, `PATCHLEVEL=4`, `SUBLEVEL=113`, `NAME=Saber-toothed Squirrel`. |
 | `arch/arm/` | ARM architecture code; `mach-msm/` holds Qualcomm MSM machine support including `board-millet-gpiomux.c` (`CONFIG_SEC_MILLET_PROJECT`) for milletlte pinmux. |
-| `arch/arm/boot/dts/msm8226/` | Device-tree sources: `msm8226-sec-milletlteeur-r00` … `r05` (`.dts` + `.dtsi` pairs) plus shared MSM8226 includes. Models read `[MILLET-WIFI(-EUR-OPEN)] Rev-0X-MTP-v2`; root compatible is `qcom,apq8026-mtp`, `qcom,apq8026`, `qcom,mtp`. |
+| `arch/arm/boot/dts/msm8226/` | Device-tree sources: `msm8926-sec-milletlte-r00` … `r04` (`.dts` + `.dtsi` pairs) plus shared MSM8226 includes. Models read `[MILLET-LTE-OPEN] Rev-0X-MTP-v1`; root compatible is `qcom,msm8226-mtp`, `qcom,msm8226`, `qcom,mtp`. |
 | `arch/arm/configs/` | Three milletlte defconfigs plus the full upstream defconfig set. |
 | `android/` | `configs/android-base.cfg` and `android-recommended.cfg` fragments and a README describing `scripts/kconfig/merge_config.sh` usage. |
 | `AndroidKernel.mk` | Makefile glue used when the kernel is built inside an Android source tree (`make -C kernel O=...`). Handles defconfig fragments (`VARIANT_DEFCONFIG`, `DEBUG_DEFCONFIG`, `SELINUX_DEFCONFIG`, `SELINUX_LOG_DEFCONFIG`, `TIMA_DEFCONFIG`), modules install, headers install, and appends DTBs to `zImage`. |
@@ -35,11 +35,11 @@ This document describes the structure of this kernel tree and how it is built fo
 ### Inside an Android tree (`AndroidKernel.mk`)
 
 1. The device `BoardConfig.mk` sets `TARGET_KERNEL_CONFIG` (`evolution_milletlte_defconfig`) and `TARGET_KERNEL_SOURCE := kernel`.
-2. The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)` with the defconfig and optional variant/debug/SELinux fragments, builds `vmlinux`, installs modules to `system/lib/modules`, installs headers, then runs `append-dtb`: for every `msm8226-sec-milletlteeur*.dts` it calls the freshly built `scripts/dtc/dtc` with `-p 1024` and concatenates `zImage + dtb` into per-SKU `zImage-dtb`-style outputs.
+2. The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)` with the defconfig and optional variant/debug/SELinux fragments, builds `vmlinux`, installs modules to `system/lib/modules`, installs headers, then runs `append-dtb`: for every `msm8926-sec-milletlte*.dts` it calls the freshly built `scripts/dtc/dtc` with `-p 1024` and concatenates `zImage + dtb` into per-SKU `zImage-dtb`-style outputs.
 
 ## Device-tree selection
 
-All six `r00`–`r05` DTS files are compiled; the bootloader selects the matching DTB at boot (the append step produces one combined image per DTS). The `.dtsi` files hold per-revision deltas; the camera sensor include `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi` exists for reference/MTP use.
+All five `r00`–`r04` DTS files are compiled; the bootloader selects the matching DTB at boot (the append step produces one combined image per DTS). The `.dtsi` files hold per-revision deltas; the camera sensor include `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi` exists for reference/MTP use.
 
 ## Boundaries
 
@@ -65,7 +65,7 @@ All six `r00`–`r05` DTS files are compiled; the bootloader selects the matchin
 | ------ | ----- |
 | `Makefile` | ملف_make الجذري للنواة؛ `VERSION=3` و`PATCHLEVEL=4` و`SUBLEVEL=113` و`NAME=Saber-toothed Squirrel`. |
 | `arch/arm/` | شيفرة معمارية ARM؛ ويضم `mach-msm/` دعم آلات Qualcomm MSM بما فيه `board-millet-gpiomux.c` (`CONFIG_SEC_MILLET_PROJECT`) لتكوين أطراف milletlte. |
-| `arch/arm/boot/dts/msm8226/` | مصادر شجرة الأجهزة: `msm8226-sec-milletlteeur-r00` إلى `r05` (‏أزواج `.dts` + `.dtsi`) بالإضافة إلى ترويسات MSM8226 المشتركة. القوالب `model` تقرأ `[MILLET-WIFI(-EUR-OPEN)] Rev-0X-MTP-v2`؛ والجذر `compatible` هو `qcom,apq8026-mtp` و`qcom,apq8026` و`qcom,mtp`. |
+| `arch/arm/boot/dts/msm8226/` | مصادر شجرة الأجهزة: `msm8926-sec-milletlte-r00` إلى `r04` (‏أزواج `.dts` + `.dtsi`) بالإضافة إلى ترويسات MSM8226 المشتركة. القوالب `model` تقرأ `[MILLET-LTE-OPEN] Rev-0X-MTP-v1`؛ والجذر `compatible` هو `qcom,msm8226-mtp` و`qcom,msm8226` و`qcom,mtp`. |
 | `arch/arm/configs/` | ثلاثة defconfig لـ milletlte إضافة إلى مجموعة defconfig المنبع الكاملة. |
 | `android/` | الجزآن `configs/android-base.cfg` و`configs/android-recommended.cfg` وملف README يصف استخدام `scripts/kconfig/merge_config.sh`. |
 | `AndroidKernel.mk` | ربط makefile يُستخدم عند بناء النواة داخل شجرة مصدر أندرويد (`make -C kernel O=...`). يعالج أجزاء defconfig (`VARIANT_DEFCONFIG` و`DEBUG_DEFCONFIG` و`SELINUX_DEFCONFIG` و`SELINUX_LOG_DEFCONFIG` و`TIMA_DEFCONFIG`)، وتثبيت الوحدات، وتثبيت الترويسات، وإلحاق ملفات DTB بـ `zImage`. |
@@ -85,11 +85,11 @@ All six `r00`–`r05` DTS files are compiled; the bootloader selects the matchin
 ### داخل شجرة أندرويد (`AndroidKernel.mk`)
 
 1. يضبط `BoardConfig.mk` الخاص بالجهاز `TARGET_KERNEL_CONFIG` (‏`evolution_milletlte_defconfig`) و`TARGET_KERNEL_SOURCE := kernel`.
-2. يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)` بالـ defconfig وأجزاء variant/debug/SELinux الاختيارية، ويبني `vmlinux`، ويثبّت الوحدات في `system/lib/modules`، ويثبّت الترويسات، ثم يشغّل `append-dtb`: لكل `msm8226-sec-milletlteeur*.dts` يستدعي `scripts/dtc/dtc` المبني حديثًا مع `-p 1024` ويلحق `zImage + dtb` في مخرجات مدمجة لكل SKU.
+2. يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)` بالـ defconfig وأجزاء variant/debug/SELinux الاختيارية، ويبني `vmlinux`، ويثبّت الوحدات في `system/lib/modules`، ويثبّت الترويسات، ثم يشغّل `append-dtb`: لكل `msm8926-sec-milletlte*.dts` يستدعي `scripts/dtc/dtc` المبني حديثًا مع `-p 1024` ويلحق `zImage + dtb` في مخرجات `<name>-zImage` مدمجة لكل SKU.
 
 ## اختيار شجرة الأجهزة
 
-تُترجم ملفات DTS الستة `r00`–`r05` جميعًا؛ ويختار مُحمِّل الإقلاع ملف DTB المطابق عند الإقلاع (‏تنتج خطوة الإلحاق صورة مدمجة لكل DTS). وتحمل ملفات `.dtsi` فروق كل إصدار؛ ويوجد ملف ترويسة حساس الكاميرا `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi` للمرجع/استخدام MTP.
+تُترجم ملفات DTS الخمسة `r00`–`r04` جميعًا؛ ويختار مُحمِّل الإقلاع ملف DTB المطابق عند الإقلاع (‏تنتج خطوة الإلحاق صورة مدمجة لكل DTS). وتحمل ملفات `.dtsi` فروق كل إصدار؛ ويوجد ملف ترويسة حساس الكاميرا `msm8226-camera-sensor-mtp-millet_eur-r02.dtsi` للمرجع/استخدام MTP.
 
 ## الحدود
 
