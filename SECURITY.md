@@ -13,7 +13,7 @@ Include: affected kernel version/config, reproduction steps, and impact. This is
 
 ## Scope notes
 
-- Project-specific code: `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-*`, `arch/arm/mach-msm/board-millet-gpiomux.c`, milletlte-specific drivers under `drivers/`, and the defconfigs.
+- Project-specific code: `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-*`, `arch/arm/mach-msm/board-millet-gpiomux.c`, milletlte-specific drivers under `drivers/`, and the defconfigs.
 - The `android/configs/` fragments enable Android security features; regressions there are in scope.
 - Upstream Linux 3.4 issues are out of scope for this repository; report them to the upstream/Linux security process instead.
 
@@ -33,7 +33,7 @@ Include: affected kernel version/config, reproduction steps, and impact. This is
 
 ## ملاحظات النطاق
 
-- الشيفرة الخاصة بالمشروع: `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-*` و`arch/arm/mach-msm/board-millet-gpiomux.c` ومشغّلات milletlte تحت `drivers/` وملفات defconfig.
+- الشيفرة الخاصة بالمشروع: `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-*` و`arch/arm/mach-msm/board-millet-gpiomux.c` ومشغّلات milletlte تحت `drivers/` وملفات defconfig.
 - أجزاء `android/configs/` تفعّل ميزات أمان أندرويد؛ والتراجعات فيها مشمولة.
 - مشاكل Linux 3.4 المنبعية خارج نطاق هذا المستودع؛ أبلغ عنها عبر عملية أمان Linux/المنبع بدلًا من ذلك.
 
