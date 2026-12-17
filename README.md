@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletlte), used by the Evolution X port.
+Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletlte), used by the LineageOS 18.1 port.
 
 [العربية](#arabic)
 
@@ -41,7 +41,7 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the tree layout and b
 ```mermaid
 flowchart LR
     BL["Bootloader (stock)"] --> BI["boot.img<br/>zImage + appended DTB"]
-    BI --> AU["Android userspace<br/>(Evolution X)"]
+    BI --> AU["Android userspace<br/>(LineageOS 18.1)"]
     BI --> DTB["6x DTB (r00-r05)<br/>built by AndroidKernel.mk / build_kernel.sh"]
     BI --> KM["Kernel modules<br/>.ko, vendor"]
 ```
@@ -120,7 +120,7 @@ The kernel is licensed under GPL-2.0 (see [COPYING](COPYING)); device-tree files
 
 ## Credits
 
-The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per file headers; Samsung for device-specific drivers and DTS; the Evolution X community for the port.
+The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per file headers; Samsung for device-specific drivers and DTS; the LineageOS 18.1 community for the port.
 
 ---
 
@@ -130,7 +130,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 ## العربية
 
-نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletlte‏)، المستخدمة في نقل Evolution X.
+نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletlte‏)، المستخدمة في نقل LineageOS 18.1.
 
 [English](#english)
 
@@ -166,7 +166,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 ```
 +------------------+     +---------------------+     +----------------------+
 |  Bootloader      | --> |  boot.img (zImage + | --> |  Android userspace   |
-|  (stock)         |     |  appended DTB)      |     |  (Evolution X)    |
+|  (stock)         |     |  appended DTB)      |     |  (LineageOS 18.1)    |
 +------------------+     +----------+----------+     +----------------------+
                                    |
                     +--------------+--------------+
@@ -254,6 +254,6 @@ android_kernel_samsung_milletlte/
 
 ## الاعتمادات
 
-The Linux Foundation وCode Aurora Forum لشيفرة منصة MSM8226 وفق رؤوس الملفات؛ وSamsung لمشغّلات الجهاز وملفات DTS؛ ومجتمع Evolution X للنقل.
+The Linux Foundation وCode Aurora Forum لشيفرة منصة MSM8226 وفق رؤوس الملفات؛ وSamsung لمشغّلات الجهاز وملفات DTS؛ ومجتمع LineageOS 18.1 للنقل.
 
 </div>
