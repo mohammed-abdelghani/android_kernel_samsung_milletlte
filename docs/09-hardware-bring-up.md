@@ -55,7 +55,7 @@ Expected: vendor modules load without `disagrees about version of symbol` errors
 
 ## DTB selection verification (not executed)
 
-With six SKU revisions compiled in, confirm the bootloader picks the DTB matching the board revision by checking the kernel log for the detected `qcom,msm-id`/board-id values against the `r00`–`r05` model strings.
+With five SKU revisions compiled in, confirm the bootloader picks the DTB matching the board revision by checking the kernel log for the detected `qcom,msm-id`/board-id values against the `r00`–`r04` model strings.
 
 ---
 
@@ -115,6 +115,6 @@ adb shell cat /proc/modules | head
 
 ## التحقق من اختيار DTB (غير منفَّذ)
 
-مع ترجمة ستة إصدارات SKU، أكّد أن المُحمِّل يختار DTB المطابق لإصدار اللوحة عبر فحص قيم `qcom,msm-id`/board-id المكتشفة في سجل النواة مقابل سلاسل model في `r00`–`r05`.
+مع ترجمة خمسة إصدارات SKU، أكّد أن المُحمِّل يختار DTB المطابق لإصدار اللوحة عبر فحص قيم `qcom,msm-id`/board-id المكتشفة في سجل النواة مقابل سلاسل model في `r00`–`r04`.
 
 </div>
